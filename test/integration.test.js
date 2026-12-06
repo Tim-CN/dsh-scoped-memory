@@ -327,15 +327,15 @@ test('recall renders only matched entries and stays silent otherwise', async t =
     action: 'save',
     scope: 'global',
     topic: 'preference',
-    title: '成本敏感',
-    keywords: ['成本', 'token'],
-    body: '用户是学生，对成本敏感。',
+    title: '偏好快捷键操作',
+    keywords: ['快捷键', '键盘'],
+    body: '用户更喜欢用快捷键而不是鼠标。',
   })
 
   const host = fakeContext()
   // Nothing here asserts on the host; the render path is exercised via the tool.
   assert.ok(host)
-  const found = await tools.get('memory').execute({ action: 'search', query: '成本' })
+  const found = await tools.get('memory').execute({ action: 'search', query: '快捷键' })
   assert.equal(found.records.length, 1)
   const none = await tools.get('memory').execute({ action: 'search', query: '量子力学' })
   assert.equal(none.records.length, 0)
@@ -352,6 +352,8 @@ test('the settings route reports the current values and their capabilities', asy
   const result = await call(host.routes.get('/api/memory/settings'))
   assert.equal(result.status, 200)
   assert.equal(result.body.capture, true, 'capture defaults on')
+  assert.equal(result.body.autoCapture, true, 'preference detection defaults on')
+  assert.equal(result.body.captureStrength, 'standard', 'filter strength defaults to standard')
   assert.equal(result.body.retentionDays, 30, 'retention defaults to 30 days')
   assert.equal(result.body.semanticRecall, false, 'widening defaults off')
   assert.equal(result.body.semanticAvailable, false, 'no llm service in this harness')

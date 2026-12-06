@@ -1,7 +1,7 @@
 {
   "name": "dsh-scoped-memory",
-  "version": "0.3.0",
-  "description": "Cross-session memory for DeepSeek Harness: scoped Markdown memories, BM25 recall, searchable conversation logs, optional model-assisted widening, and a settings panel.",
+  "version": "0.4.0",
+  "description": "Cross-session memory for DeepSeek Harness: scoped Markdown memories, BM25 recall, automatic capture of preferences stated in passing, searchable conversation logs, optional model-assisted widening, and a settings panel.",
   "type": "module",
   "author": "Tim-CN",
   "repository": {

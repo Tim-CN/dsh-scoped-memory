@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { Config, readSetting, readRetentionDays, readSemanticTimeout } from '../lib/config.js'
+import { Config, readSetting, readRetentionDays, readSemanticTimeout, readCaptureStrength } from '../lib/config.js'
 
 /** Replicate the Loader's own check, which is what decides activation. */
 const isSchemastery = schema => schema?.['~standard']?.vendor === 'schemastery'
@@ -20,6 +20,9 @@ test('validation fills every default', () => {
   assert.deepEqual(value, {
     root: '',
     capture: true,
+    autoCapture: true,
+    captureStrength: 'standard',
+    extractTimeoutMs: 15000,
     retentionDays: 30,
     semanticRecall: false,
     semanticTimeoutMs: 8000,
@@ -95,4 +98,20 @@ test('semanticTimeout stays above the floor', () => {
   assert.equal(readSemanticTimeout({ semanticTimeoutMs: 4000 }), 4000)
   assert.equal(readSemanticTimeout({ semanticTimeoutMs: 10 }), 8000)
   assert.equal(readSemanticTimeout({ semanticTimeoutMs: 'nope' }), 8000)
+})
+
+test('captureStrength accepts its three bands and rejects anything else', () => {
+  assert.equal(readCaptureStrength({ captureStrength: 'loose' }), 'loose')
+  assert.equal(readCaptureStrength({ captureStrength: 'strict' }), 'strict')
+  assert.equal(readCaptureStrength({ captureStrength: 'standard' }), 'standard')
+  // An unknown band falls back rather than disabling detection by accident.
+  assert.equal(readCaptureStrength({ captureStrength: 'extreme' }), 'standard')
+  assert.equal(readCaptureStrength({}), 'standard')
+})
+
+test('an unknown strength is dropped by the schema, not carried through', () => {
+  const { value } = Config['~standard'].validate({ captureStrength: 'maximum' })
+  assert.equal(value.captureStrength, 'standard')
+  const kept = Config['~standard'].validate({ captureStrength: 'loose' })
+  assert.equal(kept.value.captureStrength, 'loose')
 })

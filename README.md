@@ -13,6 +13,19 @@ have to be explained again in the next conversation.
   short list of titles you saved, so it starts the conversation already knowing
   what it learned last time instead of waiting to be asked. On by default, and
   switchable off, because it rides along on every turn.
+- **Lasting facts about the user are saved whether or not the model remembers.**
+  At the end of every turn the configured model is asked what in it should be
+  remembered about the user — a taste, a habit, a tool, a place, their work —
+  and writes those facts itself: a passing "我喜欢绿茶，尤其是龙井" becomes
+  "用户喜欢绿茶，尤其偏爱龙井" with real search keywords, and a follow-up
+  ("特别是龙井" after "我喜欢绿茶") is folded into the fact it belongs to instead
+  of stored as a fragment. A pattern filter passes along sentences that might be
+  worth a look, but it never decides: the list is a hint, the model judges, and
+  an empty list is not a "no". Switchable off with `autoCapture: false`; the
+  `captureStrength` setting (`loose` / `standard` / `strict`) changes how many
+  sentences are passed along, never whether the model is asked. Without a model
+  route it falls back to storing the user's own sentence rather than losing the
+  turn.
 - **Deterministic session capture, and it is searchable.** Each finished turn is
   appended to a dated Markdown log. Nothing is summarised by a model: capture
   costs no tokens and produces an auditable record. Those logs are indexed too,
@@ -84,6 +97,9 @@ The same fields can be set in the row's `config` in your profile patch.
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `capture` | `true` | Append finished turns to dated session logs. |
+| `autoCapture` | `true` | Ask the model each turn whether something lasting was said about the user. |
+| `captureStrength` | `standard` | How wide the hint filter casts: `loose`, `standard`, or `strict`. |
+| `extractTimeoutMs` | `15000` | Deadline for that call. |
 | `retentionDays` | `30` | Delete logs older than this; `0` keeps them forever. |
 | `injectIndex` | `true` | List saved memory titles on the first step of a session. |
 | `injectIndexLimit` | `12` | How many titles that index lists. |

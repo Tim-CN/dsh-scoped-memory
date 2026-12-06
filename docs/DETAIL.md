@@ -17,6 +17,45 @@ to one project, identified by its git `origin` (or its directory when there is
 no remote), so clones and worktrees of one repository share them. Ids are unique
 per scope.
 
+## Lasting facts are captured automatically
+
+The model is not the only writer. At the end of every turn the configured model
+is asked what, if anything, in that turn should be remembered about the user —
+a taste, a habit, a tool, a place, their work, a boundary — and it writes those
+facts itself. The patterns in `autocapture.js` do not decide anything: they
+produce a list of sentences that *might* be worth a look, and that list is
+passed along as a possibility.
+
+The filter is advisory in one direction only. It can say "look here". It cannot
+say "do not look here": the model is asked on every turn, and an empty hint list
+is described to it as "the filter found nothing", never as "nothing is here". A
+preference worded in terms the patterns never anticipated is exactly what an
+empty list cannot rule out.
+
+The model is free to accept, reject, or ignore the hints, and to find something
+the filter missed. What it must not do is inherit a negative from a keyword
+match: the decision to remember is its own.
+
+Three strength bands change what is handed over, not who decides:
+
+| Band | Passes | Trade-off |
+| --- | --- | --- |
+| `strict` | Only shapes that name a taste, habit, tool, or identity directly. | Cheapest; misses unusual wording. |
+| `standard` | Those, plus continuations and short closed statements. | The default. |
+| `loose` | Every first-person sentence. | Catches the most, costs the most prompt text. |
+
+The model is asked at every band, including when the band admits nothing.
+
+Why the model writes rather than the pattern: copying a sentence yields keyword
+fragments (我平 / 平时 / 时用) and loses a follow-up like "特别是终端", which only
+means something beside the sentence before it. The model folds the mention into
+a fact ("用户平时用 vim，偏好终端操作") and phrases a follow-up inside the
+fact it belongs to.
+
+When no model route is configured the user's own sentence is stored instead:
+weaker copy, but never an invented one. `autoCapture: false` turns the path off;
+`extractTimeoutMs` bounds the call.
+
 ## Session capture
 
 Each finished turn is appended to a dated Markdown log under
@@ -42,9 +81,9 @@ Settings → **Memory** lists every entry, filters by scope, searches across
 titles, topics, keywords and bodies, and lets you create, edit, or delete one.
 Creating an entry by hand is identical to the agent saving one.
 
-Its **Settings** button opens capture, log retention, and widening, plus the
-timeout for the widening call. Changes apply immediately and are written back to
-the profile.
+Its **Settings** button opens capture, preference detection, log retention, and
+widening, plus the timeout for the widening call. Changes apply immediately and
+are written back to the profile.
 
 ## Where entries live
 
