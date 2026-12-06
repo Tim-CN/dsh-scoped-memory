@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Memory",
+    "description": "Cross-session memory with global and workspace scopes, BM25 recall that understands Chinese, deterministic session capture, and a settings panel to browse and edit every entry.",
+    "detail": "docs/DETAIL.md"
+  }
+}

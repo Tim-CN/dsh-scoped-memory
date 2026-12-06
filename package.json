@@ -1,0 +1,55 @@
+{
+  "name": "dsh-scoped-memory",
+  "version": "0.3.0",
+  "description": "Cross-session memory for DeepSeek Harness: scoped Markdown memories, BM25 recall, searchable conversation logs, optional model-assisted widening, and a settings panel.",
+  "type": "module",
+  "author": "Tim-CN",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tim-CN/dsh-scoped-memory.git"
+  },
+  "homepage": "https://github.com/Tim-CN/dsh-scoped-memory#readme",
+  "bugs": {
+    "url": "https://github.com/Tim-CN/dsh-scoped-memory/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check lib/index.js && node --check lib/store.js && node --check lib/client.js",
+    "prepublishOnly": "node --check lib/index.js && node --check lib/store.js && node --check lib/client.js && node --test"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "memory",
+    "agent-memory",
+    "cordis-plugin"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
